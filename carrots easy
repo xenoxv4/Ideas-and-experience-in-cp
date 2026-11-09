@@ -1,0 +1,70 @@
+#include<bits/stdc++.h>
+using namespace std;
+using ll = long long;
+void solve(){
+    int n, m;
+    cin>>n>>m;
+    vector<int>a(n);
+    for(int i = 0; i<n; i++)cin>>a[i]; 
+    
+    sort(a.begin(), a.end());
+    vector<pair<int, int> >grid;
+    int count = 1;
+    for(int i = 0; i<n- 1 ; i++){
+         if(a[i]==a[i+1])count++;
+         else{
+             grid.push_back({count, a[i]});
+             count = 1;
+         }
+    }
+    grid.push_back({count, a[n-1]});
+    sort(grid.begin(), grid.end(), greater<pair<int, int > >());
+    int ans = n;
+    if(grid.size()==1){
+
+         if(grid[0].second %2!=0){
+              cout<<ans<<'\n';
+         }
+         else{
+            cout<< 2 * ans<<'\n';
+         }
+         return ;
+    }
+    if(grid[0].second%2!=0){
+          for(int i = 1; i<n; i++){
+               if(a[i]==2) ans++;
+          }
+          cout<<ans<<'\n';
+          return ;
+    }
+    else{
+      int tempans = grid[0].first * 2 ;
+
+         for(int i = 1; i<n; i++){
+               if(a[i]==2) ans++;
+          }
+         for(int i = 1; i<(int)grid.size(); i++){
+               if(grid[i].second* 2 >=  grid[0].second) tempans+= grid[0].first;
+         }
+         cout<<max(tempans, ans)<<'\n';
+         return;
+
+    }
+} 
+  
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    int tt;
+    cin>>tt;
+    while(tt--){
+       solve();
+    }
+  
+  
+  
+  
+  
+  
+    return 0;
+}
