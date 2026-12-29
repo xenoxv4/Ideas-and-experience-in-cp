@@ -1,10 +1,9 @@
-string binary_search(vector<int>&arr, int key){
+int binary_search(vector<int>&arr, int key){
   int n = arr.size();
 
 int start  = 0, end = n-1;
 while(start<=end){
 int mid = start +(end -start)/2;
-
 if(arr[mid]==key){
 return "yes the key is found at " + to_string(mid)+ " position";    
 
@@ -20,3 +19,4 @@ else if(arr[mid]<key){
 return "element not found";
 
 }
+
